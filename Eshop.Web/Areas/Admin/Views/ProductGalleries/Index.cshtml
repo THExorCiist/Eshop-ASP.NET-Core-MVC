@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Eshop.Datalayer.Models.ProductGallery>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<p>
+    <a asp-action="Create" asp-route-id="@ViewData["id"]">افزودن عکس جدید</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ImageName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="/photo/@item.ImageName"
+                         class="img-thumbnail" style="max-width-160px" />
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.GalleryId">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

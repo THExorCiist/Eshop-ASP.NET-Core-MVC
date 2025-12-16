@@ -1,0 +1,62 @@
+﻿@using Eshop.Datalayer.Models
+@model Order
+
+@{
+    ViewData["Title"] = "سبد خرید";
+    int rowNumber = 1;
+}
+
+@if (Model != null && Model.OrderDetails != null && Model.OrderDetails.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ردیف</th>
+                <th>کالا</th>
+                <th>تعداد</th>
+                <th>قیمت</th>
+                <th>جمع</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@rowNumber</td>
+                    <td>@item.Product.Title</td>
+                    <td>@item.Count</td>
+                    <td>@item.Price.ToString("#,0")</td>
+                    <td>@((item.Count * item.Price).ToString("#,0"))</td>
+                    <td>
+                        <a asp-action="Delete"
+                           asp-route-id="@item.DetailId"
+                           class="btn btn-danger btn-xs">
+                            X
+                        </a>
+                    </td>
+                </tr>
+
+                rowNumber++;
+            }
+            <tr>
+                <td colspan="2" class="text-left">جمع تعداد :</td>
+                <td>@(Model.OrderDetails.Sum(d => d.Count))</td>
+                <td class="text-left">جمع کل :</td>
+                <td>@(Model.OrderDetails.Sum(d => d.Count * d.Price).ToString("#,0 تومان"))</td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td colspan="2">
+                    <a class="btn btn-block btn-success" asp-controller="Payment" asp-action="StartPay" asp-route-orderId="@Model.OrderId">پرداخت آنلاین</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        سبد خرید شما خالی می باشد.
+    </div>
+}

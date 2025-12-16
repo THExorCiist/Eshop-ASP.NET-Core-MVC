@@ -1,0 +1,12 @@
+﻿@using Eshop.Datalayer.ViewModels.Payment
+@model ErrorPaymentViewModel
+@{
+    ViewData["Title"] = "تراکنش خرید";
+}
+
+
+<div class="alert alert-danger">
+    <h3>پرداخت ناموفق</h3>
+    <ul>کد پیگیری: @Model.RefId</ul>
+    <ul>توضیحات: @Model.Description</ul>
+</div>

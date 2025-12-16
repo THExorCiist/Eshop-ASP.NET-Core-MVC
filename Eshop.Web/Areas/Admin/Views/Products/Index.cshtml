@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Eshop.Datalayer.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">افزودن کالای جدید</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                تصویر
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                گروه کالا
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Visit)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="/photo/@item.ImageName" width="120" class="img-thumbnail"/>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductGroup.GroupTitle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Price)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Visit)
+                </td>
+                <td>
+                    <a asp-controller="ProductGalleries" asp-action="Index"
+                       asp-route-id="@item.ProductId"
+                       class="btn btn-outline btn-info btn-sm">
+                        گالری
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-outline btn-warning">
+                        <i class="fa fa-list"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-outline btn-danger">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

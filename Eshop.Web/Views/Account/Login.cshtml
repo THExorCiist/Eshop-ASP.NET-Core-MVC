@@ -1,0 +1,34 @@
+﻿@using Eshop.Datalayer.ViewModels
+@model LoginViewModel
+@{
+    ViewData["Title"] = "ورود";
+}
+
+<div class="col-md-9 col-sm-8 left-side-content internal-style">
+
+    <section class="border-radius">
+        <header><h3> ورود به سایت </h3></header>
+        <article>
+            <div class="col-md-10 col-sm-10 col-xs-12">
+
+                <form method="post">
+                    <div class="form-group">
+                        <input type="text" asp-for="UserNameOrEmail" class="form-control" placeholder="نام کاربری یا ایمیل ">
+                        <span asp-validation-for="UserNameOrEmail"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" asp-for="Password" class="form-control" placeholder="رمز عبور">
+                        <span asp-validation-for="Password"></span>
+                    </div>
+                    <p><a asp-action="ForgotPassword"><i class="fa fa-lock"></i>رمز عبور خود را فراموش کرده ام !</a></p>
+                    <p><a asp-controller="Account" asp-action="Register"><i class="fa fa-user-plus"></i>ثبت نام کنید!</a></p>
+                    <label><input asp-for="RememberMe" type="checkbox"> مرا بخاطر بسپار! </label>
+                    <input type="submit" value=" ورود به سایت">
+                </form>
+
+            </div>
+            <div class="clearfix"></div>
+        </article>
+    </section>
+
+</div>

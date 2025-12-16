@@ -1,0 +1,15 @@
+﻿@using Eshop.Datalayer.Models
+@model IEnumerable<ProductGroup>
+<section class="border-radius category-side">
+    <header><h3> دسته بندی ها </h3></header>
+    <article>
+        <ul class="category-menu">
+            @foreach(var item in Model)
+            {
+            <li>
+                <h2><a href="/Groups/@item.GroupId/@item.GroupTitle">@item.GroupTitle</a></h2>
+            </li>
+            }
+        </ul>
+    </article>
+</section>

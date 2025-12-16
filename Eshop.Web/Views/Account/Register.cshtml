@@ -1,0 +1,40 @@
+﻿@using Eshop.Datalayer.ViewModels
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "ثبت نام";
+}
+
+<div class="col-md-9 col-sm-8 left-side-content internal-style">
+
+    <section class="border-radius">
+        <header><h3> ثبت نام در سایت </h3></header>
+        <article>
+            <div class="col-md-10 col-sm-10 col-xs-12">
+
+                <form method="post" >
+                    <div class="form-group">
+                        <input type="text" asp-for="UserName" class="form-control" placeholder="نام کاربری ">
+                        <span asp-validation-for="UserName"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" asp-for="Email" class="form-control" placeholder=" ایمیل ">
+                        <span asp-validation-for="Email"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" asp-for="Password" class="form-control" placeholder="رمز عبور">
+                        <span asp-validation-for="Password"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" asp-for="RePassword" class="form-control" placeholder="تکرار رمز عبور ">
+                        <span asp-validation-for="RePassword"></span>
+                    </div>
+                    <label><input type="checkbox" asp-for="AcceptRules"> قوانین را میپذیرم  </label>
+                    <input type="submit" value=" ثبت نام">
+                </form>
+
+            </div>
+            <div class="clearfix"></div>
+        </article>
+    </section>
+
+</div>

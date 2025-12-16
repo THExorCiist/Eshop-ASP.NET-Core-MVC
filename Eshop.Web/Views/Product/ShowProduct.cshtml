@@ -1,0 +1,67 @@
+﻿@using Eshop.Datalayer.Models
+@model Product
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+    <section class="single-page">
+        <header><h3> @Model.Title  </h3> </header>
+        <article>
+            <!-- Detail -->
+            <div class="col-md-8 col-sm-12 col-xs-12 pull-left detail-product">
+                <div>
+                    <span> قیمت : @Model.Price تومان </span>
+                <a href="/ShopCart/AddToCart/@Model.ProductId" class="add-to-card-link border-radius"> افزودن به سبد خرید </a>
+                </div>
+                <p>
+                    @Model.ShortDescription
+                </p>
+            </div>
+            <!-- End Detail -->
+            <!-- Gallery -->
+            <div class="col-md-4 col-sm-12 col-xs-12 pull-right product-gallery">
+                <div class="large-image border-radius">
+                    <img class="border-radius" src="/photo/@Model.ImageName">
+                </div>
+                <div class="thumbnails-image">
+                    <div class="row">
+                    @foreach (var gallery in Model.ProductGalleries)
+                    {
+                        <div class="col-md-3 col-sm-3 col-xs-4 border-radius">
+                            <img class="border-radius" src="/photo/@gallery.ImageName"
+                                 alt="@gallery.Title">
+                        </div>
+                    }
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Gallery -->
+            <div class="clearfix"></div>
+        </article>
+    </section>
+
+
+    <div class="tabs-product margin-top-25">
+        <ul class="nav nav-tabs">
+            <li class="active"><a data-toggle="tab" href="#main-content"> توضیحات کامل </a></li>
+
+
+        </ul>
+
+        <div class="tab-content ">
+
+            <!-- description -->
+            <div id="main-content" class="tab-pane fade in active">
+            @Html.Raw(Model.Description)
+            </div>
+            <!-- End description -->
+        </div>
+    </div>
+
+    <section class="border-radius tags-layer">
+    @foreach(var tags in Model.Tags.Split("-", StringSplitOptions.RemoveEmptyEntries))
+    {
+        <a href="/Product?search=@tags">@tags</a>
+    }
+</section>

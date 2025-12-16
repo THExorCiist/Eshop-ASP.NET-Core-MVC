@@ -1,0 +1,102 @@
+﻿@model IEnumerable<Esho.Datalayer.Models.User>
+
+@{
+    ViewData["Title"] = "پنل فروشگاه";
+}
+
+<h1>لیست کاربران</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline btn-primary">افزودن کاربر</a>
+</p>
+<form method="get">
+    <div class="row align-items-center mb-3" style="direction: rtl;">
+        <!-- جست‌وجو -->
+        <div class="col-sm-6 d-flex justify-content-end align-items-center">
+            <label class="mb-0 d-flex align-items-center">
+                <span class="ms-2">جست‌وجو:</span>
+
+                <input type="search" name="search" value="@ViewData["Search"]" class="form-control input-sm w-auto" aria-controls="dataTables-example">
+
+            </label>
+        </div>
+
+        <!-- نمایش رکورد -->
+        <div class="col-sm-6 d-flex justify-content-start align-items-center">
+            <label class="mb-0 d-flex align-items-center">
+                <span class="ms-2">نمایش</span>
+
+                <select name="pageSize" onchange="this.form.submit()" aria-controls="dataTables-example" class="form-control input-sm w-auto me-2"> 
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+
+                <span>رکورد</span>
+            </label>
+        </div>
+    </div>
+</form>
+
+
+
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsAdmin)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>
+                <td>
+                    @item.CreatedDate.Shamsi()
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsAdmin)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline btn-warning">
+                        <i class="fa fa-list"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline btn-danger">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div class="col-sm-6">
+    <div class="dataTables_paginate paging_simple_numbers" id="dataTables-example_paginate">
+        <ul class="pagination">
+            @for (int i = 1; i <= Convert.ToInt32(ViewData["PageCount"]); i++)
+            {
+                <li class="paginate_button @((Convert.ToInt32(ViewData["CurrentPage"]) == i) ? "active" : "")" aria-controls="dataTables-example" tabindex="0"><a href="/Admin/Users/Index?currentPage=@i">@i</a></li>
+            }
+
+        </ul>
+    </div>
+</div>

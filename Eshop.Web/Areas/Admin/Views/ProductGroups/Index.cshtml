@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Eshop.Datalayer.Models.ProductGroup>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>لیست گروه</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline btn-primary">افزودن گروه</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.GroupTitle)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.GroupTitle)
+            </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.GroupId" class="btn btn-outline btn-warning">
+                        <i class="fa fa-list"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.GroupId" class="btn btn-outline btn-danger">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </td>
+        </tr>
+}
+    </tbody>
+</table>

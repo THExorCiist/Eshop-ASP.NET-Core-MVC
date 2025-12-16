@@ -1,0 +1,15 @@
+﻿@using Eshop.Datalayer.Models
+@model IEnumerable<Product>
+
+<div class="col-md-9 col-sm-8 left-side-content">
+    <section class="last-products">
+        <header><h3> جدیدترین محصولات گروه <b>@ViewData["Title"]</b></h3> <a href=""> آرشیو </a></header>
+        <article>
+            @foreach (var items in Model)
+            {
+                <partial name="_ItemProduct" model="@items" />
+            }
+            <div class="clearfix"></div>
+        </article>
+    </section>
+</div>

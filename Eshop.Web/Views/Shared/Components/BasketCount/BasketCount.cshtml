@@ -1,0 +1,5 @@
+﻿@model int
+@if (Model > 0)
+{
+    <li><a asp-controller="ShopCart" asp-action="Index"><i class="fa fa-shopping-bag"></i> سبد خرید <span>@Model</span></a></li>
+}
