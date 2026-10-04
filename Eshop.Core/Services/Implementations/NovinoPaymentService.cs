@@ -42,7 +42,7 @@ namespace Eshop.Core.Services.Implementations
 
             HttpContent content = new StringContent(bodyAsJson, System.Text.Encoding.UTF8, "application/json");
 
-            var response = await httpClient.PostAsync("https://api.novinopay.com/payment/ipg/v2/verification", content);
+            var response = await httpClient.PostAsync("Test-Payment-Link", content);
 
             string responseAsString = await response.Content.ReadAsStringAsync();
 
