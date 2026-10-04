@@ -5,7 +5,7 @@ services:
 
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "SqlServer@123"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
 
     ports:
       - "1434:1433"
