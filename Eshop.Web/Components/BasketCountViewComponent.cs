@@ -1,6 +1,6 @@
-﻿using Esho.Datalayer.Context;
-using Esho.Datalayer.Models;
+﻿using Eshop.Datalayer.Models;
 using Eshop.Core.Extensions;
+using Eshop.Datalayer.Context;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

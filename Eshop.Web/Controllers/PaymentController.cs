@@ -1,13 +1,10 @@
-﻿using Esho.Datalayer.Context;
-using Eshop.Core.Services.Interfaces;
+﻿using Eshop.Core.Services.Interfaces;
+using Eshop.Datalayer.Context;
 using Eshop.Datalayer.DTOs.NovinoPay;
-using Eshop.Datalayer.Migrations;
-using Eshop.Datalayer.Models;
 using Eshop.Datalayer.ViewModels.Payment;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace MyEshop.Web.Controllers
 {

@@ -1,4 +1,4 @@
-﻿using Esho.Datalayer.Context;
+﻿using Eshop.Datalayer.Context;
 using Eshop.Datalayer.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;

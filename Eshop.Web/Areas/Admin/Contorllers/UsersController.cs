@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Esho.Datalayer.Context;
-using Esho.Datalayer.Models;
 using Microsoft.AspNetCore.Authorization;
+using Eshop.Datalayer.Context;
+using Eshop.Datalayer.Models;
 
 namespace Eshop.Web.Areas.Admin.Contorllers
 {

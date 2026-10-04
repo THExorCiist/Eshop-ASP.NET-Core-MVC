@@ -1,13 +1,7 @@
-﻿using Esho.Datalayer.Models;
-using Eshop.Datalayer.Models;
+﻿using Eshop.Datalayer.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Esho.Datalayer.Context
+namespace Eshop.Datalayer.Context
 {
     public class EshopContext:DbContext
     {

@@ -5,10 +5,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Esho.Datalayer.Context;
 using Eshop.Datalayer.Models;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Security.Cryptography;
+using Eshop.Datalayer.Context;
 
 namespace Eshop.Web.Areas.Admin.Contorllers
 {

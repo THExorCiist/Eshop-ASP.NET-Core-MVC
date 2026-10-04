@@ -1,13 +1,7 @@
-﻿using Esho.Datalayer.Context;
-using Eshop.Datalayer.Migrations;
+﻿using Eshop.Datalayer.Context;
 using Eshop.Datalayer.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Eshop.Web.Areas.Admin.Contorllers
 {

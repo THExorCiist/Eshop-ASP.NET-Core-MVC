@@ -19,11 +19,11 @@ namespace Eshop.Core.Services.Implementations
 
             HttpContent content = new StringContent(bodyAsJson, System.Text.Encoding.UTF8, "application/json");
 
-            var response = await httpClient.PostAsync("https://api.novinopay.com/payment/ipg/v2/request",
+            var response = await httpClient.PostAsync("Test-Payment-Link",
                   content
                   );
 
-            //var response = await httpClient.PostAsJsonAsync("https://api.novinopay.com/payment/ipg/v2/request",
+            //var response = await httpClient.PostAsJsonAsync("Test-Payment-Link",
             //      model
             //      );
 

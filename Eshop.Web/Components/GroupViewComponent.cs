@@ -1,4 +1,4 @@
-﻿using Esho.Datalayer.Context;
+﻿using Eshop.Datalayer.Context;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Eshop.Web.Components

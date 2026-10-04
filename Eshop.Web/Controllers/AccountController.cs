@@ -1,6 +1,4 @@
-﻿using Esho.Datalayer.Context;
-using Esho.Datalayer.Models;
-using Eshop.Datalayer.ViewModels;
+﻿using Eshop.Datalayer.ViewModels;
 using Eshop.Datalayer.ViewModels.Account;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -9,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using Eshop.Core.Services.Interfaces;
+using Eshop.Datalayer.Context;
+using Eshop.Datalayer.Models;
 
 namespace Eshop.Web.Controllers
 {

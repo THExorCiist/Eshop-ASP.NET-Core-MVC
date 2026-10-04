@@ -1,4 +1,4 @@
-﻿using Esho.Datalayer.Context;
+﻿using Eshop.Datalayer.Context;
 using Eshop.Datalayer.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
